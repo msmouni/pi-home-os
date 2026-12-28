@@ -1,0 +1,2 @@
+# Only accept keys, from /root/.ssh/authorized_keys: password logins are refused
+DROPBEAR_ARGS="-s"
