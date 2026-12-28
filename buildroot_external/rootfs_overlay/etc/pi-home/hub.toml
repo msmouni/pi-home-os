@@ -1,0 +1,48 @@
+# Configuration of pi-home-hub
+# Everything is optional, commented values are the defaults.
+
+[socket]
+#path = "/run/pi-home/hub.sock"
+
+[mqtt]
+#host = "localhost"
+#port = 1883
+#client_id = "pi-home-hub"
+#username = ""
+#password = ""
+
+# Devices handled by Zigbee2MQTT
+[zigbee]
+#enabled = true
+#base_topic = "zigbee2mqtt"
+
+# CPU, memory and network of the Raspberry Pi
+[system]
+#enabled = true
+#period_s = 5
+#wifi_interface = "wlan0"
+
+# Kept in memory, for each sensor: lost when the hub restarts
+[history]
+#hours = 24
+#max_points = 10000
+
+# One entry per sensor. Several of them can share the topic of a node.
+# timeout_s has to be longer than the publish period of the node (120 s by default for sensors-node).
+# fields: name of the value = key in the JSON payload.
+# Displays know temperature (°C), humidity (%) and pressure (hPa).
+[[sensors]]
+id = "room1_htu21d"
+name = "Room 1 (HTU21D)"
+source = "mqtt"
+topic = "sensors/room1"
+timeout_s = 300
+fields = { temperature = "htu_temp", humidity = "htu_hum" }
+
+[[sensors]]
+id = "room1_bmp280"
+name = "Room 1 (BMP280)"
+source = "mqtt"
+topic = "sensors/room1"
+timeout_s = 300
+fields = { temperature = "bmp_temp", pressure = "bmp_press" }

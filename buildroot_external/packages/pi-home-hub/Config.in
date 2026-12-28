@@ -1,0 +1,6 @@
+config BR2_PACKAGE_PI_HOME_HUB
+    bool "pi-home-hub"
+    depends on BR2_PACKAGE_HOST_RUSTC_TARGET_ARCH_SUPPORTS
+    help
+      Collects the data of the sensors and devices, and shares it
+      with the other Pi-Home programs.
