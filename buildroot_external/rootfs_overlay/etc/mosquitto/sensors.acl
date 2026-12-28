@@ -1,0 +1,2 @@
+# Listener 1884. Without a "user" line, the rules are for clients without login.
+topic write sensors/#
