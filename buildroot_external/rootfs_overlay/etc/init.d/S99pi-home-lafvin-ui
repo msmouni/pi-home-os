@@ -1,24 +1,29 @@
 #!/bin/sh
 
-set -e
+DAEMON=/usr/bin/pi-home-lafvin-ui
+PIDFILE=/var/run/pi-home-lafvin-ui.pid
+
+# DISPLAY_TYPE and I2C_BUS
+. /etc/pi-home/display.conf
 
 case "$1" in
-    start)
-        echo "Starting pi-home-lafvin-ui"
-        start-stop-daemon -S -b -n pi-home-lafvin-ui -a /usr/bin/pi-home-lafvin-ui
-        ;;
-    stop)
-        echo "Stopping pi-home-lafvin-ui"
-        start-stop-daemon -K -n pi-home-lafvin-ui
-        ;;
-    restart)
-        "$0" stop
-        "$0" start
-        ;;
-    *)
-        echo "Usage: $0 {start|stop|restart}"
-        exit 1
-        ;;
+  start)
+    [ "$DISPLAY_TYPE" = lafvin ] || exit 0
+    echo "Starting pi-home-lafvin-ui"
+    start-stop-daemon -S -b -m -p "$PIDFILE" -x "$DAEMON"
+    ;;
+  stop)
+    echo "Stopping pi-home-lafvin-ui"
+    start-stop-daemon -K -p "$PIDFILE"
+    rm -f "$PIDFILE"
+    ;;
+  restart)
+    "$0" stop
+    sleep 1
+    "$0" start
+    ;;
+  *)
+    echo "Usage: $0 {start|stop|restart}"
+    exit 1
+    ;;
 esac
-
-exit 0

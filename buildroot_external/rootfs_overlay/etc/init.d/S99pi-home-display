@@ -1,24 +1,32 @@
 #!/bin/sh
 
-set -e
+DAEMON=/usr/bin/pi-home-display
+PIDFILE=/var/run/pi-home-display.pid
+
+# DISPLAY_TYPE and I2C_BUS
+. /etc/pi-home/display.conf
 
 case "$1" in
-    start)
-        echo "Starting pi-home-display"
-        start-stop-daemon -S -b -n pi-home-display -a /usr/bin/pi-home-display
-        ;;
-    stop)
-        echo "Stopping pi-home-display"
-        start-stop-daemon -K -n pi-home-display
-        ;;
-    restart)
-        "$0" stop
-        "$0" start
-        ;;
-    *)
-        echo "Usage: $0 {start|stop|restart}"
-        exit 1
-        ;;
+  start)
+    case "$DISPLAY_TYPE" in
+      oled | lcd) ;;
+      *) exit 0 ;;
+    esac
+    echo "Starting pi-home-display"
+    start-stop-daemon -S -b -m -p "$PIDFILE" -x "$DAEMON" -- -t "$DISPLAY_TYPE" -b "$I2C_BUS"
+    ;;
+  stop)
+    echo "Stopping pi-home-display"
+    start-stop-daemon -K -p "$PIDFILE"
+    rm -f "$PIDFILE"
+    ;;
+  restart)
+    "$0" stop
+    sleep 1
+    "$0" start
+    ;;
+  *)
+    echo "Usage: $0 {start|stop|restart}"
+    exit 1
+    ;;
 esac
-
-exit 0
