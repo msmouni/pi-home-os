@@ -1,2 +1,4 @@
 build/
 buildroot_external/rootfs_overlay/etc/wpa_supplicant.conf
+buildroot_external/rootfs_overlay/etc/pi-home-dashboard/camera.env
+buildroot_external_rootfs_overlay_mosquitto/certs/broker.key
