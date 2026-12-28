@@ -12,6 +12,16 @@ It provides a lightweight Linux environment for Raspberry Pi and integrates the 
 
 The system combines Wi-Fi sensors, Zigbee devices, web monitoring, device control, and physical displays into a single embedded home monitoring and automation platform.
 
+<p align="center">
+  <img src="docs/display.gif" alt="System status, sensor charts and Zigbee devices on the Lafvin touchscreen" width="568"><br>
+  <em>Touchscreen (pi-home-lafvin-ui)</em>
+</p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/msmouni/pi-home-dashboard/main/docs/dashboard.gif" alt="Sensor charts, Zigbee devices and camera in the dashboard" width="800"><br>
+  <em>Web interface (pi-home-dashboard)</em>
+</p>
+
 ## SSH
 
 Connecting to the Pi with SSH requires a key, passwords are refused. Before building the image, add your public key to it:
