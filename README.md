@@ -4,10 +4,10 @@ Pi-Home OS is the main [Buildroot](https://buildroot.org/) based system for the 
 
 It provides a lightweight Linux environment for Raspberry Pi and integrates the different Pi-Home services:
 
-* [pi-home-sensors](https://github.com/msmouni/pi-home-sensors) — collects data from sensors connected directly to the Raspberry Pi and stores it in SQLite.
+* [pi-home-hub](https://github.com/msmouni/pi-home-hub) — collects the data of the sensors and Zigbee devices, and shares it with the other services.
 * [pi-home-dashboard](https://github.com/msmouni/pi-home-dashboard) — provides the web interface for monitoring sensors and controlling devices.
-* [pi-home-display](https://github.com/msmouni/pi-home-display) — handles local OLED, LCD, and SPI displays.
+* [pi-home-display](https://github.com/msmouni/pi-home-display) — handles the small I²C displays (OLED and LCD).
 * [pi-home-lafvin-ui](https://github.com/msmouni/pi-home-lafvin-ui) — provides the LVGL-based graphical interface for the Lafvin SPI display.
-* [libsensors](https://github.com/msmouni/libsensors) — common sensor-handling functionality shared across the project.
+* [libsensors](https://github.com/msmouni/libsensors) — sensor drivers, used by the ESP32 nodes ([sensors-node](https://github.com/msmouni/sensors-node)).
 
-The system combines local sensors, MQTT devices, web monitoring, device control, and physical displays into a single embedded home monitoring and automation platform.
+The system combines Wi-Fi sensors, Zigbee devices, web monitoring, device control, and physical displays into a single embedded home monitoring and automation platform.
