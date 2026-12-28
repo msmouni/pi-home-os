@@ -11,3 +11,14 @@ It provides a lightweight Linux environment for Raspberry Pi and integrates the 
 * [libsensors](https://github.com/msmouni/libsensors) — sensor drivers, used by the ESP32 nodes ([sensors-node](https://github.com/msmouni/sensors-node)).
 
 The system combines Wi-Fi sensors, Zigbee devices, web monitoring, device control, and physical displays into a single embedded home monitoring and automation platform.
+
+## SSH
+
+Connecting to the Pi with SSH requires a key, passwords are refused. Before building the image, add your public key to it:
+
+```sh
+mkdir -p buildroot_external/rootfs_overlay/root/.ssh
+cp ~/.ssh/id_ed25519.pub buildroot_external/rootfs_overlay/root/.ssh/authorized_keys
+```
+
+This file is ignored by git. The root password (`root`) only works with a keyboard or a serial cable connected to the Pi.
